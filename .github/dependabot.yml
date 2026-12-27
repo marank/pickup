@@ -42,6 +42,10 @@ updates:
       # Follows the Node major of the images (node:26 in the Dockerfile and CI).
       - dependency-name: "@types/node"
         update-types: [version-update:semver-major]
+      # Vitest 5.1 cannot read the bytes of jsdom's Blobs from 31.1 on, so every test that
+      # uploads a file fails. Remove once a Vitest release can.
+      - dependency-name: jsdom
+        versions: [">=31.1.0"]
 
   - package-ecosystem: docker
     directory: /

@@ -234,7 +234,7 @@ def test_a_preview_made_twice_at_once_is_stored_once(client: Client, joined: tup
     upload(client, *joined, "photo.jpg", image_bytes((20, 20)))
     stale = Media.objects.get()
     stored = Path(stale.thumbnail.path)
-    stale.thumbnail = ""  # what the backfill saw before the upload stored its preview
+    stale.thumbnail.name = ""  # what the backfill saw before the upload stored its preview
     assert not create_thumbnail(stale)
     assert Path(stale.thumbnail.path) == stored
     # The second preview is gone again: only the file and the first preview are left.

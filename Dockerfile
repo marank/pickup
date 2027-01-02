@@ -17,7 +17,7 @@ RUN pnpm run build
 # and turning frames upright, writing one PNG. No network, no devices, no GPL parts (LGPL).
 # AV1 through Debian's libdav1d. Keep the formats in step with VIDEO_FORMATS in
 # backend/apps/pickups/services/thumbnails.py.
-FROM python:3.14-slim-trixie@sha256:f57c4c23b985d95deea5bc5249e2f9c8a512b4cc9d5d3fd31900cbd2f5f0a604 AS ffmpeg
+FROM python:3.14-slim-trixie@sha256:6d1ef73b35eb9aa9e2e268517bc82e2e8ec7a74dbac397b46c70b020331084d0 AS ffmpeg
 WORKDIR /src
 RUN sed -i 's/^Types: deb$/Types: deb deb-src/' /etc/apt/sources.list.d/debian.sources \
  && apt-get update \
@@ -43,7 +43,7 @@ RUN cd ffmpeg-*/ \
  && /opt/ffmpeg/bin/ffmpeg -hide_banner -L | grep -q "GNU Lesser General Public"
 
 # --- 3. Runtime: supervisord → nginx + gunicorn/Django -----------------------------
-FROM python:3.14-slim-trixie@sha256:f57c4c23b985d95deea5bc5249e2f9c8a512b4cc9d5d3fd31900cbd2f5f0a604 AS runtime
+FROM python:3.14-slim-trixie@sha256:6d1ef73b35eb9aa9e2e268517bc82e2e8ec7a74dbac397b46c70b020331084d0 AS runtime
 COPY --from=ghcr.io/astral-sh/uv:0.13.9@sha256:d3b601f0c7b118bc1753febf7c41cc80981df678445e0254284eecf84db79a7d /uv /usr/local/bin/uv
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
